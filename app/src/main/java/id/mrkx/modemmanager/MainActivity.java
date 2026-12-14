@@ -1,0 +1,52 @@
+package id.mrkx.modemmanager;
+import android.app.Activity;
+import android.os.*;
+import android.content.Intent;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.*;
+import java.util.*;
+import java.util.concurrent.*;
+import java.text.SimpleDateFormat;
+
+public class MainActivity extends Activity {
+    private EditText ip;private TextView status,metrics,historyView;private Button refresh;private Switch auto;
+    private final Handler handler=new Handler(Looper.getMainLooper());
+    private final ExecutorService worker=Executors.newSingleThreadExecutor();
+    private final ArrayList<ModemClient.Snapshot> history=new ArrayList<>();
+    private boolean busy=false,active=false;
+    private final Runnable tick=new Runnable(){public void run(){if(active&&auto.isChecked()){load();handler.postDelayed(this,30000);}}};
+    @Override public void onCreate(Bundle saved){super.onCreate(saved);
+        ScrollView scroll=new ScrollView(this);scroll.setFitsSystemWindows(true);
+        LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(20),dp(32),dp(20),dp(32));root.setBackgroundColor(0xff0c131e);scroll.addView(root);setContentView(scroll);
+        text(root,"MRK MODEM MANAGER",25,0xff5eead4);text(root,"v0.1.0 • Network intelligence",14,0xffb1bed0);
+        text(root,"Alamat modem (IPv4 privat)",16,Color.WHITE);ip=new EditText(this);ip.setSingleLine(true);ip.setText(getPreferences(0).getString("ip","192.168.8.1"));root.addView(ip);
+        refresh=button(root,"Periksa modem",v->load());button(root,"Mode demo (tanpa modem)",v->{if(!busy)show(ModemClient.demo());});
+        auto=new Switch(this);auto.setText("Refresh otomatis setiap 30 detik");root.addView(auto);auto.setOnCheckedChangeListener((v,on)->{handler.removeCallbacks(tick);if(on&&active)handler.post(tick);});
+        status=text(root,"Hubungkan WiFi modem milik Anda. Read-only.",15,0xffb1bed0);
+        text(root,"Dashboard sinyal & traffic",20,0xff5eead4);metrics=text(root,"Belum ada data.",17,Color.WHITE);
+        button(root,"Buka halaman admin modem",v->{try{String host=ModemClient.validate(ip.getText().toString());startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("http://"+host+"/")));}catch(Exception e){status.setText("Alamat tidak valid atau browser tidak tersedia.");}});
+        text(root,"Riwayat lokal (maks. 120 sampel per sesi)",16,0xff5eead4);historyView=text(root,"—",14,Color.WHITE);
+        button(root,"Bagikan CSV (teks)",v->share());button(root,"Hapus riwayat",v->{history.clear();renderHistory();});
+        text(root,"Data demo adalah simulasi. Tidak ada login otomatis, iklan atau perubahan modem.",13,0xffb1bed0);
+    }
+    int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+0.5f);}
+    TextView text(LinearLayout p,String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setPadding(0,dp(9),0,dp(9));p.addView(t);return t;}
+    Button button(LinearLayout p,String s,View.OnClickListener l){Button b=new Button(this);b.setText(s);b.setOnClickListener(l);p.addView(b);return b;}
+    void load(){if(busy)return;final String host;try{host=ModemClient.validate(ip.getText().toString());}catch(Exception e){status.setText(e.getMessage());return;}
+        getPreferences(0).edit().putString("ip",host).apply();busy=true;refresh.setEnabled(false);status.setText("Memeriksa API lokal…");
+        worker.execute(()->{ModemClient.Snapshot s=ModemClient.read(host);handler.post(()->{if(isDestroyed())return;busy=false;refresh.setEnabled(true);show(s);});});}
+    String time(long t){return new SimpleDateFormat("HH:mm:ss",Locale.ROOT).format(new Date(t));}
+    String rate(String v){try{return String.format(Locale.ROOT,"%.2f Mbps",Long.parseLong(v)*8.0/1000000);}catch(Exception e){return "—";}}
+    void show(ModemClient.Snapshot s){status.setText((s.demo?"DEMO — data simulasi":s.ip+" • "+(s.data.isEmpty()?"Tidak ada data":"Data diterima"))+" • "+time(s.time)+(s.errors.isEmpty()?"":"\n"+android.text.TextUtils.join("\n",s.errors)));
+        metrics.setText("RSRP   "+s.value("rsrp")+"\nRSRQ   "+s.value("rsrq")+"\nSINR   "+s.value("sinr")+"\nRSSI   "+s.value("rssi")+"\nBand   "+s.value("band")+"\nDownload   "+rate(s.value("CurrentDownloadRate"))+"\nUpload   "+rate(s.value("CurrentUploadRate"))+"\nPerangkat WiFi   "+s.value("CurrentWifiUser")+"\nStatus (kode modem)   "+s.value("ConnectionStatus"));
+        if(!s.data.isEmpty()){history.add(s);if(history.size()>120)history.remove(0);}renderHistory();}
+    void renderHistory(){StringBuilder b=new StringBuilder();for(int i=history.size()-1;i>=Math.max(0,history.size()-8);i--){ModemClient.Snapshot s=history.get(i);b.append(time(s.time)).append("  ").append(s.ip).append("  RSRP ").append(s.value("rsrp")).append('\n');}historyView.setText(b.length()==0?"—":b.toString());}
+    String cell(String s){if(s.startsWith("=")||s.startsWith("+")||s.startsWith("-")||s.startsWith("@")||s.startsWith("\t")||s.startsWith("\r"))s="'"+s;return "\""+s.replace("\"","\"\"")+"\"";}
+    void share(){if(history.isEmpty()){status.setText("Belum ada riwayat.");return;}StringBuilder b=new StringBuilder("timestamp_ms,source,rsrp,rsrq,sinr,download_bytes_per_sec,upload_bytes_per_sec\n");
+        for(ModemClient.Snapshot s:history){b.append(s.time).append(',').append(cell(s.ip));for(String k:new String[]{"rsrp","rsrq","sinr","CurrentDownloadRate","CurrentUploadRate"})b.append(',').append(cell(s.value(k)));b.append('\n');}
+        Intent i=new Intent(Intent.ACTION_SEND);i.setType("text/plain");i.putExtra(Intent.EXTRA_TEXT,b.toString());startActivity(Intent.createChooser(i,"Bagikan CSV"));}
+    @Override protected void onStart(){super.onStart();active=true;if(auto.isChecked())handler.post(tick);}
+    @Override protected void onStop(){active=false;handler.removeCallbacks(tick);super.onStop();}
+    @Override protected void onDestroy(){handler.removeCallbacksAndMessages(null);worker.shutdownNow();super.onDestroy();}
+}
