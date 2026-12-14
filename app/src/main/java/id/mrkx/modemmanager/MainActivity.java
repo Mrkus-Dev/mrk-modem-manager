@@ -19,16 +19,39 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved){super.onCreate(saved);
         ScrollView scroll=new ScrollView(this);scroll.setFitsSystemWindows(true);
         LinearLayout root=new LinearLayout(this);root.setOrientation(LinearLayout.VERTICAL);root.setPadding(dp(20),dp(32),dp(20),dp(32));root.setBackgroundColor(0xff0c131e);scroll.addView(root);setContentView(scroll);
-        text(root,"MRK MODEM MANAGER",25,0xff5eead4);text(root,"v0.1.0 • Network intelligence",14,0xffb1bed0);
+        text(root,"MRK MODEM MANAGER",25,0xff5eead4);text(root,"v0.2.0 • Network intelligence",14,0xffb1bed0);
         text(root,"Alamat modem (IPv4 privat)",16,Color.WHITE);ip=new EditText(this);ip.setSingleLine(true);ip.setText(getPreferences(0).getString("ip","192.168.8.1"));root.addView(ip);
         refresh=button(root,"Periksa modem",v->load());button(root,"Mode demo (tanpa modem)",v->{if(!busy)show(ModemClient.demo());});
         auto=new Switch(this);auto.setText("Refresh otomatis setiap 30 detik");root.addView(auto);auto.setOnCheckedChangeListener((v,on)->{handler.removeCallbacks(tick);if(on&&active)handler.post(tick);});
         status=text(root,"Hubungkan WiFi modem milik Anda. Read-only.",15,0xffb1bed0);
         text(root,"Dashboard sinyal & traffic",20,0xff5eead4);metrics=text(root,"Belum ada data.",17,Color.WHITE);
         button(root,"Buka halaman admin modem",v->{try{String host=ModemClient.validate(ip.getText().toString());startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("http://"+host+"/")));}catch(Exception e){status.setText("Alamat tidak valid atau browser tidak tersedia.");}});
+        text(root,"SMS & administrasi modem",20,0xff5eead4);
+        button(root,"Buka SMS modem (panel resmi)",v->openModemPortal());
+        text(root,"Login dengan akun admin modem sendiri. Pilih menu SMS/Inbox bila tersedia. Bukan SMS dari HP.",13,0xffb1bed0);
+        button(root,"Tentang developer MRKX",v->about());
         text(root,"Riwayat lokal (maks. 120 sampel per sesi)",16,0xff5eead4);historyView=text(root,"—",14,Color.WHITE);
         button(root,"Bagikan CSV (teks)",v->share());button(root,"Hapus riwayat",v->{history.clear();renderHistory();});
-        text(root,"Data demo adalah simulasi. Tidak ada login otomatis, iklan atau perubahan modem.",13,0xffb1bed0);
+        text(root,"Data demo adalah simulasi. Tidak ada login otomatis atau iklan. Monitoring utama hanya baca; panel admin resmi dapat mengubah pengaturan.",13,0xffb1bed0);
+    }
+    void openModemPortal(){
+        try{
+            String host=ModemClient.validate(ip.getText().toString());
+            new android.app.AlertDialog.Builder(this).setTitle("Panel resmi modem "+host)
+                .setMessage("Hanya untuk modem yang Anda miliki atau kelola dengan izin. Login manual, kemudian pilih SMS/Inbox. HTTPS lebih aman; HTTP lama tidak mengenkripsi lalu lintas. Gunakan WiFi lokal tepercaya.")
+                .setPositiveButton("HTTPS",(d,w)->launchPortal(host,true))
+                .setNeutralButton("HTTP lokal",(d,w)->new android.app.AlertDialog.Builder(this).setTitle("HTTP tidak terenkripsi").setMessage("Lalu lintas panel dapat terbaca di jaringan. Lanjut hanya jika modem tidak mendukung HTTPS dan jaringan lokal tepercaya.").setPositiveButton("Buka panel",(a,b)->launchPortal(host,false)).setNegativeButton("Batal",null).show())
+                .setNegativeButton("Batal",null).show();
+        }catch(IllegalArgumentException e){status.setText(e.getMessage());}
+    }
+    void launchPortal(String host,boolean secure){
+        Intent i=new Intent(this,ModemPortalActivity.class);i.putExtra("host",host);i.putExtra("https",secure);startActivity(i);
+    }
+    void about(){
+        new android.app.AlertDialog.Builder(this).setTitle("MRK Modem Manager")
+            .setMessage("v0.2.0 Alpha\n\nDeveloper: Kusnadi Ya (MRKX / MrkusDevv)\nIndependent Developer • Network Technology • AI Automation\n\nMembangun aplikasi jaringan lokal yang ringan, transparan, dan menghormati privasi.\n\nGitHub: Mrkus-Dev\nLisensi MIT. Proyek independen, terinspirasi Huawei Manager Mobile; tidak berafiliasi dengan Huawei atau pengembang aslinya.")
+            .setPositiveButton("GitHub",(d,w)->{try{startActivity(new Intent(Intent.ACTION_VIEW,android.net.Uri.parse("https://github.com/Mrkus-Dev")));}catch(Exception e){status.setText("Browser tidak tersedia.");}})
+            .setNegativeButton("Tutup",null).show();
     }
     int dp(int n){return (int)(n*getResources().getDisplayMetrics().density+0.5f);}
     TextView text(LinearLayout p,String s,int size,int color){TextView t=new TextView(this);t.setText(s);t.setTextSize(size);t.setTextColor(color);t.setPadding(0,dp(9),0,dp(9));p.addView(t);return t;}
