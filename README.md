@@ -13,6 +13,9 @@ Independent Android network monitoring project by MRKX. Inspired by [Huawei Mana
 Open Actions > Android build, then download the debug APK artifact after a successful build. Debug APKs are for testing, not production distribution. To build locally use Gradle 8.11.1 and Android SDK 35: gradle :app:assembleDebug.
 Run core tests using bash tests/run.sh.
 
+## Reusable modem library
+The [modem-core](./modem-core/) Java module contains the shared read-only modem client. CI builds a standalone JAR alongside the Android APK. See [API Lab](./docs/API-LAB.md) for offline regression fixtures and the hardware test matrix.
+
 ## Limitations
 Only private IPv4 addresses and firmware exposing read-only HiLink endpoints are supported. Native monitoring does not support authentication-required devices yet. The embedded admin portal can be used to log in manually and open the modem's own SMS interface if present. It is not a native SMS inbox, cannot read every modem/SIM, and does not bypass carrier firmware restrictions. Some panels require an external browser or unsupported resources. Legacy HTTP is unencrypted; use your trusted local network. Demo readings are simulated. Physical device compatibility and production release signing are not yet verified.
 See docs/ROADMAP.md and SECURITY.md.

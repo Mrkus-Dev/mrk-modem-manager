@@ -1,6 +1,6 @@
 # MRK Modem API Lab — Phase 1
 
-Offline regression fixtures are now part of the Android repository, before extracting a standalone library. Run `bash tests/run.sh` with Java 17. Fixtures are synthetic and contain no actual modem identifiers, credentials or SMS.
+Offline regression fixtures are now part of the Android repository, alongside the reusable `modem-core` Gradle module. Run `bash tests/run.sh` with Java 17. Fixtures are synthetic and contain no actual modem identifiers, credentials or SMS.
 
 | Fixture | Purpose |
 | --- | --- |
@@ -19,4 +19,4 @@ Offline regression fixtures are now part of the Android repository, before extra
 
 Record only model, firmware version (if available), endpoint availability and test outcome. Never attach SMS content, IMEI, IMSI, credentials or tokens to public issues. Test only your own or authorized modem. Do not bypass authentication or firmware restrictions.
 
-Next: extract a reusable typed client after compatibility is demonstrated. Reference: https://github.com/alrescha79-cmd/bruno-huawei-lte-api.
+Next: validate the extracted reusable Java client on physical hardware before publishing it separately. Add a documented cross-platform data contract before implementing non-Java adapters. Reference: https://github.com/alrescha79-cmd/bruno-huawei-lte-api.

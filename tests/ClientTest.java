@@ -11,6 +11,8 @@ public class ClientTest {
   for(String bad:new String[]{"<error><code>100003</code></error>","<!DOCTYPE response [<!ENTITY x SYSTEM 'file:///etc/passwd'>]><response><rsrp>&x;</rsrp></response>"}){
     try{ModemClient.parse(bad.getBytes(StandardCharsets.UTF_8),new String[]{"rsrp"});throw new AssertionError("Accepted invalid XML");}catch(Exception expected){}
   }
+  try{ModemClient.validate(null);throw new AssertionError("Accepted missing address");}catch(IllegalArgumentException expected){}
+  try{ModemClient.parse(new byte[131073],new String[]{"rsrp"});throw new AssertionError("Accepted oversized XML");}catch(java.io.IOException expected){}
   if(!ModemClient.demo().demo)throw new AssertionError();
   System.out.println("PASS: local IP, public IP rejection, XML, API errors, XXE rejection, demo.");
  }

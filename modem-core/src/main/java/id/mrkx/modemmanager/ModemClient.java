@@ -11,6 +11,7 @@ public final class ModemClient {
     static final String[] PATHS = {"/api/device/signal", "/api/monitoring/status", "/api/monitoring/traffic-statistics"};
     static final String[][] FIELDS = {{"rsrp","rsrq","sinr","rssi","band","cell_id"}, {"ConnectionStatus","CurrentNetworkType","SignalIcon","CurrentWifiUser"}, {"CurrentDownloadRate","CurrentUploadRate","CurrentDownload","CurrentUpload","TotalDownload","TotalUpload"}};
     public static String validate(String ip) {
+        if(ip==null)throw new IllegalArgumentException("Alamat wajib diisi.");
         String[] a=ip.trim().split("\\.",-1);
         if(a.length!=4)throw new IllegalArgumentException("Masukkan IPv4 lokal.");
         int[] n=new int[4];
@@ -19,6 +20,7 @@ public final class ModemClient {
         return ip.trim();
     }
     public static Map<String,String> parse(byte[] data,String[] fields)throws Exception{
+        if(data==null || data.length>131072)throw new IOException("Invalid response size");
         String xml=new String(data,StandardCharsets.UTF_8);
         if(xml.startsWith("\uFEFF"))xml=xml.substring(1);
         if(xml.contains("<!DOCTYPE")||xml.contains("<!ENTITY")||xml.indexOf(0)>=0)throw new IOException("Forbidden XML declaration");
