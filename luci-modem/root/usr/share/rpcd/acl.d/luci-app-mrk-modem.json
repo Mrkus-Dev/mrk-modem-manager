@@ -1,0 +1,12 @@
+{
+  "luci-app-mrk-modem": {
+    "description": "Read system health only",
+    "read": {
+      "ubus": {
+        "system": [
+          "info"
+        ]
+      }
+    }
+  }
+}

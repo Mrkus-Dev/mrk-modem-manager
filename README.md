@@ -19,6 +19,17 @@ The [modem-core](./modem-core/) Java module contains the shared read-only modem 
 ## Linux network monitor
 The [network-monitor](./network-monitor/) experimental Python collector reports local Linux health as JSON without external dependencies or a server. It is a separate module; physical Armbian and OpenWrt compatibility remains untested.
 
+## MRKX ecosystem modules
+| Module | Source |
+| --- | --- |
+| Local health dashboard | [network-monitor](./network-monitor/) |
+| LuCI status scaffold | [luci-modem](./luci-modem/) |
+| Chromium viewer | [modem-extension](./modem-extension/) |
+| Opt-in health alerts | [notify](./notify/) |
+| Developer portfolio and blog | [site](./site/) |
+
+See [ecosystem status and limitations](./docs/ECOSYSTEM.md) and [changelog](./CHANGELOG.md). These experimental modules are not separate repositories or production releases.
+
 ## Limitations
 Only private IPv4 addresses and firmware exposing read-only HiLink endpoints are supported. Native monitoring does not support authentication-required devices yet. The embedded admin portal can be used to log in manually and open the modem's own SMS interface if present. It is not a native SMS inbox, cannot read every modem/SIM, and does not bypass carrier firmware restrictions. Some panels require an external browser or unsupported resources. Legacy HTTP is unencrypted; use your trusted local network. Demo readings are simulated. Physical device compatibility and production release signing are not yet verified.
 See docs/ROADMAP.md and SECURITY.md.

@@ -1,0 +1,15 @@
+{
+  "admin/status/mrk-modem": {
+    "title": "MRK Network Status",
+    "order": 85,
+    "action": {
+      "type": "view",
+      "path": "mrk/status"
+    },
+    "depends": {
+      "acl": [
+        "luci-app-mrk-modem"
+      ]
+    }
+  }
+}

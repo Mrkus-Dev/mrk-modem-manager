@@ -1,0 +1,35 @@
+name: Ecosystem tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python tests
+        run: |
+          python3 -m unittest discover -s network-monitor -p 'test_*.py'
+          python3 -m unittest discover -s notify -p 'test_*.py'
+          python3 tests/check_ecosystem.py
+      - name: JavaScript syntax
+        run: |
+          node --check network-monitor/dashboard.js
+          node --check modem-extension/popup.js
+          node --check luci-modem/htdocs/luci-static/resources/view/mrk/status.js
+      - name: Package source modules
+        run: |
+          mkdir -p dist
+          for module in network-monitor luci-modem modem-extension notify site; do
+            tar --exclude=__pycache__ -czf "dist/MRK-$module.tar.gz" "$module" LICENSE
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MRK-Ecosystem-source
+          path: dist/*.tar.gz
+          if-no-files-found: error

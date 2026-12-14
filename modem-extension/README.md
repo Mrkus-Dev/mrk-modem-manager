@@ -1,0 +1,3 @@
+# MRK Modem Viewer — experimental Chromium extension
+
+Load unpacked only from the source directory you trust, using the browser's extensions developer interface. Open the official local modem page and click the extension, then Baca sinyal. Only the active tab is accessed on explicit interaction; it requests a fixed read-only signal endpoint without credentials and rejects redirects. No background service, host-wide permissions, data export, SMS, configuration changes, or external calls. Firmware that requires login is not supported. Browser compatibility and hardware behavior are not tested; only source checks are in CI.
