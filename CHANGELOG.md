@@ -1,6 +1,10 @@
 # Changelog
 
-## 0.2.1 (source update; CI pending)
+## 0.3.0 alpha
+- Add local modem address profiles, RSRP history chart and launcher icon.
+- Demo mode stops automatic polling.
+
+## 0.2.1
 - Rebrand Android app to SignalDesk and modules to distinct product names.
 - Improve input contrast, unify admin access confirmation and reject negative transfer rates.
 - Include dashboard assets in Network Monitor source package.
