@@ -25,9 +25,10 @@ jobs:
       - name: Package source modules
         run: |
           mkdir -p dist
-          for module in network-monitor luci-modem modem-extension notify site; do
+          for module in network-monitor luci-modem modem-extension site; do
             tar --exclude=__pycache__ -czf "dist/MRK-$module.tar.gz" "$module" LICENSE
           done
+          tar --exclude=__pycache__ -czf dist/MRK-notify.tar.gz notify network-monitor LICENSE
       - uses: actions/upload-artifact@v4
         with:
           name: MRK-Ecosystem-source
