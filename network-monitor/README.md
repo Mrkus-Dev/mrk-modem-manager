@@ -25,3 +25,5 @@ The parent repository MIT license applies.
 
 ## Dashboard
 Run `python3 network-monitor/dashboard.py` and open `http://127.0.0.1:8765` on the same host. For a headless STB, use an authenticated SSH local port forward from your own computer; do not expose the server directly to the internet.
+
+Dashboard now estimates CPU utilization and per-interface transfer rates from consecutive samples. First sample, reset counters and long gaps are unknown, not zero. The CLI retains cumulative counters and load averages. Run `node network-monitor/test_rates.js` for offline delta tests.

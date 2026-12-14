@@ -60,6 +60,15 @@ def finite_float(value):
     except (ValueError, TypeError):
         return None
 
+def cpu_counters(text):
+    parts = text.splitlines()[0].split() if text.splitlines() else []
+    if not parts or parts[0] != "cpu" or len(parts) < 5:
+        return None
+    values = [number(x) for x in parts[1:9]]
+    if any(x is None for x in values):
+        return None
+    return {"total": sum(values), "idle": values[3] + (values[4] if len(values) > 4 else 0)}
+
 def collect(proc=Path("/proc"), thermal=Path("/sys/class/thermal"), disk=Path("/")):
     loads = read_text(proc / "loadavg").split()
     uptime = read_text(proc / "uptime").split()
@@ -83,6 +92,7 @@ def collect(proc=Path("/proc"), thermal=Path("/sys/class/thermal"), disk=Path("/
         "uptime_seconds": finite_float(uptime[0]) if uptime else None,
         "load_average": [finite_float(x) for x in loads[:3]] if len(loads) >= 3 else None,
         "cpu_count": os.cpu_count(),
+        "cpu_counters": cpu_counters(read_text(proc / "stat")),
         "memory": memory(read_text(proc / "meminfo")),
         "root_storage": storage,
         "thermal_celsius": temps,

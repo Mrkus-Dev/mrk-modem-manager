@@ -4,10 +4,10 @@ All initial modules are in this monorepo. No new independent repository, product
 
 | Module | Implemented scope | Remaining validation |
 | --- | --- | --- |
-| Android | v0.2.1 alpha dashboard and official SMS portal | Physical modem and native SMS integration |
+| Android | v0.3.0 alpha dashboard and official SMS portal | Physical modem and native SMS integration |
 | modem-core | Java read-only client and JAR CI | Hardware and other protocols |
 | API lab | Synthetic XML regression fixtures | Firmware-specific tests |
-| network-monitor | JSON collector and loopback dashboard | STB hardware, sampling/rates |
+| network-monitor | JSON collector, loopback dashboard and sampled CPU/network rates | Physical STB validation |
 | luci-modem | Authenticated LuCI read-only system view scaffold | SDK package build, LTE adapter and OpenWrt device tests |
 | modem-extension | Chromium active-tab read-only signal endpoint | Browser install and hardware tests |
 | notify | One-shot thresholds and opt-in Telegram sender | Live delivery, schedules and career notifications |

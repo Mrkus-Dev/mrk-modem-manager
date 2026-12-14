@@ -20,6 +20,8 @@ jobs:
       - name: JavaScript syntax
         run: |
           node --check network-monitor/dashboard.js
+          node --check network-monitor/rates.js
+          node network-monitor/test_rates.js
           node --check modem-extension/popup.js
           node --check luci-modem/htdocs/luci-static/resources/view/mrk/status.js
       - name: Package source modules
@@ -29,8 +31,17 @@ jobs:
             tar --exclude=__pycache__ -czf "dist/$module.tar.gz" "$module" LICENSE
           done
           tar --exclude=__pycache__ -czf dist/healthping.tar.gz notify network-monitor LICENSE
+      - name: Verify extracted archives
+        run: |
+          mkdir -p /tmp/toolkit-check
+          tar -xzf dist/healthping.tar.gz -C /tmp/toolkit-check
+          python3 /tmp/toolkit-check/notify/notify.py
+          python3 /tmp/toolkit-check/network-monitor/monitor.py --compact
+          (cd dist && sha256sum *.tar.gz > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: Developer-Toolkit-source
-          path: dist/*.tar.gz
+          path: |
+            dist/*.tar.gz
+            dist/SHA256SUMS
           if-no-files-found: error

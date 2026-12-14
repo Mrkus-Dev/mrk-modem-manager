@@ -1,0 +1,11 @@
+const assert=require("node:assert/strict");
+const {sampleRates}=require("./rates");
+const a={cpu_counters:{total:100,idle:60},network_counters:{eth0:{rx_bytes:100,tx_bytes:100}}};
+const b={cpu_counters:{total:200,idle:110},network_counters:{eth0:{rx_bytes:1250100,tx_bytes:100}}};
+assert.equal(sampleRates(a,b,1).cpu,50);
+assert.equal(sampleRates(a,b,1).interfaces.eth0.rx_mbps,10);
+assert.equal(sampleRates(a,b,1).interfaces.eth0.tx_mbps,0);
+assert.equal(sampleRates(b,a,1).interfaces.eth0.rx_mbps,null);
+assert.equal(sampleRates(a,b,0).cpu,null);
+assert.equal(sampleRates(null,b,1).cpu,null);
+console.log("PASS: sampled CPU and interface rates");

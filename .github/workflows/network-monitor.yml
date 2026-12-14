@@ -32,6 +32,8 @@ jobs:
             network-monitor/dashboard.py
             network-monitor/dashboard.html
             network-monitor/dashboard.js
+            network-monitor/rates.js
+            network-monitor/test_rates.js
             network-monitor/dashboard.css
             network-monitor/test_dashboard.py
             LICENSE

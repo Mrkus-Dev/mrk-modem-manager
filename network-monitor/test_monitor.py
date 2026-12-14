@@ -1,9 +1,13 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from monitor import memory, network, collect
+from monitor import memory, network, collect, cpu_counters
 
 class MonitorTests(unittest.TestCase):
+    def test_cpu_counters(self):
+        self.assertEqual(cpu_counters("cpu 10 2 5 20 3 1 1 0 5 0"), {"total":42,"idle":23})
+        self.assertIsNone(cpu_counters("invalid"))
+
     def test_memory(self):
         m = memory("MemTotal: 2048 kB\nMemAvailable: 512 kB\nSwapTotal: 1024 kB\nSwapFree: 768 kB")
         self.assertEqual(m["used_percent"], 75.0)

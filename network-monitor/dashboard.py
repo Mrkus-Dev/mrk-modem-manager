@@ -9,6 +9,7 @@ from monitor import collect
 ROOT = Path(__file__).resolve().parent
 STATIC = {"/": ("dashboard.html", "text/html; charset=utf-8"),
           "/dashboard.js": ("dashboard.js", "application/javascript; charset=utf-8"),
+          "/rates.js": ("rates.js", "application/javascript; charset=utf-8"),
           "/dashboard.css": ("dashboard.css", "text/css; charset=utf-8")}
 
 class Handler(BaseHTTPRequestHandler):
