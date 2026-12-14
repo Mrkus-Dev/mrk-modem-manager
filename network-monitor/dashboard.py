@@ -42,7 +42,7 @@ def main():
     if not 1024 <= a.port <= 65535:
         p.error("port must be 1024-65535")
     with ThreadingHTTPServer(("127.0.0.1", a.port), Handler) as server:
-        print("MRK dashboard: http://127.0.0.1:"+str(a.port), flush=True)
+        print("NodePulse dashboard: http://127.0.0.1:"+str(a.port), flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

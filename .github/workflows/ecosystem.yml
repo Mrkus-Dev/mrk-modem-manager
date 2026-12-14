@@ -26,11 +26,11 @@ jobs:
         run: |
           mkdir -p dist
           for module in network-monitor luci-modem modem-extension site; do
-            tar --exclude=__pycache__ -czf "dist/MRK-$module.tar.gz" "$module" LICENSE
+            tar --exclude=__pycache__ -czf "dist/$module.tar.gz" "$module" LICENSE
           done
-          tar --exclude=__pycache__ -czf dist/MRK-notify.tar.gz notify network-monitor LICENSE
+          tar --exclude=__pycache__ -czf dist/healthping.tar.gz notify network-monitor LICENSE
       - uses: actions/upload-artifact@v4
         with:
-          name: MRK-Ecosystem-source
+          name: Developer-Toolkit-source
           path: dist/*.tar.gz
           if-no-files-found: error

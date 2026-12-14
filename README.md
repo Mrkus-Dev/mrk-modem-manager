@@ -1,7 +1,7 @@
-# MRK Modem Manager
+# SignalDesk (formerly MRK Modem Manager)
 Independent Android network monitoring project by MRKX. Inspired by [Huawei Manager Mobile](https://github.com/alrescha79-cmd/huawei-manager-mobile). No affiliation with Huawei or upstream developer.
 
-## v0.2.0 experimental
+## v0.2.1 experimental
 - Read-only signal, connection and traffic monitoring on an authorized local modem.
 - Offline demo, foreground polling, per-session history and CSV sharing.
 - Android 7+; Java 17, Android SDK 35; no third-party runtime libraries.

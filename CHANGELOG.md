@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (source update; CI pending)
+- Rebrand Android app to SignalDesk and modules to distinct product names.
+- Improve input contrast, unify admin access confirmation and reject negative transfer rates.
+- Include dashboard assets in Network Monitor source package.
+
 ## Unreleased
 - Add reusable Java modem core and synthetic API lab.
 - Add Linux health collector and loopback dashboard.

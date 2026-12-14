@@ -46,7 +46,7 @@ def main():
     a=p.parse_args()
     if not(1<=a.ram<=100 and 1<=a.disk<=100 and 1<=a.temp<=120):p.error("threshold out of range")
     messages=alerts(collect(),a.ram,a.disk,a.temp)
-    text="MRK health check\n"+"\n".join(messages) if messages else "MRK health check: no available metric exceeds its threshold."
+    text="HealthPing check\n"+"\n".join(messages) if messages else "HealthPing check: no available metric exceeds its threshold."
     print(text)
     if a.send_telegram and messages:
         try: send_telegram(text,os.getenv("MRK_TELEGRAM_TOKEN"),os.getenv("MRK_TELEGRAM_CHAT_ID"))

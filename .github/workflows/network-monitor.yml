@@ -24,10 +24,15 @@ jobs:
         run: python3 network-monitor/monitor.py --compact > monitor-test.json
       - uses: actions/upload-artifact@v4
         with:
-          name: MRK-Network-Monitor-source
+          name: NodePulse-source
           path: |
             network-monitor/monitor.py
             network-monitor/README.md
             network-monitor/test_monitor.py
+            network-monitor/dashboard.py
+            network-monitor/dashboard.html
+            network-monitor/dashboard.js
+            network-monitor/dashboard.css
+            network-monitor/test_dashboard.py
             LICENSE
           if-no-files-found: error

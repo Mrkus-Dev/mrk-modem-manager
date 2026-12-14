@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "MRK Modem Viewer",
+  "name": "SignalPeek",
   "version": "0.1.0",
   "description": "Read-only signal viewer for an authorized local HiLink modem",
   "permissions": [
