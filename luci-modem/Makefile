@@ -1,6 +1,6 @@
 include $(TOPDIR)/rules.mk
 
-LUCI_TITLE:=MRK Network Status
+LUCI_TITLE:=RouterView
 LUCI_DESCRIPTION:=Read-only system status for OpenWrt
 LUCI_DEPENDS:=+luci-base
 LUCI_PKGARCH:=all

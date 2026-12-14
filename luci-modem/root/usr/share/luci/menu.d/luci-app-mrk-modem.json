@@ -1,6 +1,6 @@
 {
   "admin/status/mrk-modem": {
-    "title": "MRK Network Status",
+    "title": "RouterView",
     "order": 85,
     "action": {
       "type": "view",

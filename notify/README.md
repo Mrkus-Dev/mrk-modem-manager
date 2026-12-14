@@ -1,4 +1,4 @@
-# MRK Notify — initial version
+# HealthPing — initial version
 
 One-shot local health check with configurable RAM, root filesystem and temperature thresholds.
 

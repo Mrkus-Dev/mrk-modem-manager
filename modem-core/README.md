@@ -1,6 +1,6 @@
-# MRK Modem Core — v0.1.0 experimental
+# LinkCore — v0.1.0 experimental
 
-A reusable Java 8-compatible library extracted from MRK Modem Manager. It is currently a Gradle subproject, not a separate GitHub repository or published Maven package. It has no Android dependencies.
+A reusable Java 8-compatible library extracted from SignalDesk. It is currently a Gradle subproject, not a separate GitHub repository or published Maven package. It has no Android dependencies.
 
 ## Build
 From the parent project, use Gradle 8.11.1 and JDK 17:

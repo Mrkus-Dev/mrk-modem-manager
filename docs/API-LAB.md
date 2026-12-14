@@ -1,4 +1,4 @@
-# MRK Modem API Lab — Phase 1
+# LinkLab — Phase 1
 
 Offline regression fixtures are now part of the Android repository, alongside the reusable `modem-core` Gradle module. Run `bash tests/run.sh` with Java 17. Fixtures are synthetic and contain no actual modem identifiers, credentials or SMS.
 

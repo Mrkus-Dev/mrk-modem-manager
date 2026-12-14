@@ -1,4 +1,4 @@
-# MRK LuCI Modem — initial integration scaffold
+# RouterView — initial integration scaffold
 
 A read-only LuCI system status view using the existing authenticated OpenWrt RPC session. No root shell commands, new remote service, modem credentials, or configuration changes. Current view shows router uptime, load and RAM, **not LTE signal or SMS yet**.
 

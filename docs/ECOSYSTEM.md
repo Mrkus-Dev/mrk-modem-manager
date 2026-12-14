@@ -1,10 +1,10 @@
-# MRKX ecosystem status
+# Developer toolkit status
 
 All initial modules are in this monorepo. No new independent repository, production deployment, IPK, store listing or public site is implied.
 
 | Module | Implemented scope | Remaining validation |
 | --- | --- | --- |
-| Android | v0.2 alpha dashboard and official SMS portal | Physical modem and native SMS integration |
+| Android | v0.2.1 alpha dashboard and official SMS portal | Physical modem and native SMS integration |
 | modem-core | Java read-only client and JAR CI | Hardware and other protocols |
 | API lab | Synthetic XML regression fixtures | Firmware-specific tests |
 | network-monitor | JSON collector and loopback dashboard | STB hardware, sampling/rates |
